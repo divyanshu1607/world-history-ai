@@ -1,0 +1,10 @@
+const router = require("express").Router();
+const protect = require("../middleware/authMiddleware");
+const { aiLimiter } = require("../middleware/rateLimitMiddleware");
+const c = require("../controllers/aiController");
+router.use(protect, aiLimiter);
+router.post("/ask", c.send);
+router.post("/timeline", c.timeline);
+router.post("/compare", c.compare);
+router.post("/quiz", c.quiz);
+module.exports = router;

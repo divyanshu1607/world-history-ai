@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10131d">
+  <title>World History AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.3/dist/purify.min.js"></script>
+</head>
+<body>
+  <section id="authScreen" class="auth-screen">
+    <div class="auth-art"><div class="art-glow"></div><span class="eyebrow">A JOURNEY THROUGH TIME</span><h1>Every era.<br><em>Every story.</em></h1><p>Explore the people, places, ideas and events that shaped our world.</p><div class="era-line"><span>ANCIENT</span><i></i><span>MEDIEVAL</span><i></i><span>MODERN</span></div></div>
+    <div class="auth-panel"><div class="brand"><div class="brand-mark"><i class="bi bi-hourglass-split"></i></div><span>WORLD HISTORY <b>AI</b></span></div>
+      <div class="auth-card"><div class="eyebrow" id="authEyebrow">WELCOME BACK</div><h2 id="authTitle">Sign in to explore</h2><p id="authDesc">Continue your journey through history.</p>
+        <form id="authForm"><div id="nameField" class="field hidden"><label for="authName">Your name</label><input id="authName" autocomplete="name" placeholder="Your name"></div><div class="field"><label for="authEmail">Email address</label><input id="authEmail" type="email" autocomplete="email" required placeholder="you@example.com"></div><div class="field"><label for="authPassword">Password</label><input id="authPassword" type="password" autocomplete="current-password" required minlength="8" placeholder="At least 8 characters"></div><button class="primary-btn full" id="authSubmit">Sign in <i class="bi bi-arrow-right"></i></button></form>
+        <div class="auth-switch"><span id="switchText">New to World History AI?</span> <button id="switchAuth">Create an account</button></div><p id="authError" class="error-text"></p>
+      </div><div class="auth-foot">Thoughtful history. Curious minds. <span>© 2026</span></div>
+    </div>
+  </section>
+
+  <div id="app" class="app hidden">
+    <aside class="sidebar" id="sidebar">
+      <div class="side-top"><div class="brand"><div class="brand-mark"><i class="bi bi-hourglass-split"></i></div><span>WORLD HISTORY <b>AI</b></span></div><button class="icon-btn mobile-close" id="closeSidebar"><i class="bi bi-x-lg"></i></button></div>
+      <button class="new-chat" id="newChat"><i class="bi bi-plus-lg"></i> New conversation</button>
+      <div class="search-wrap"><i class="bi bi-search"></i><input id="searchChats" placeholder="Search conversations"></div>
+      <div class="side-label">YOUR LIBRARY</div><div id="conversationList" class="conversation-list"></div>
+      <div class="sidebar-bottom"><button class="profile-btn" id="profileButton"><div class="avatar" id="avatar">U</div><div class="profile-meta"><b id="profileName">User</b><small id="profileEmail">user@email.com</small></div><i class="bi bi-three-dots"></i></button><div class="profile-menu hidden" id="profileMenu"><button id="settingsBtn"><i class="bi bi-gear"></i> Profile settings</button><button id="themeBtn"><i class="bi bi-moon"></i> Toggle appearance</button><button id="logoutBtn"><i class="bi bi-box-arrow-right"></i> Sign out</button></div></div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><button class="icon-btn mobile-menu" id="openSidebar"><i class="bi bi-list"></i></button><div class="crumb">WORLD HISTORY <span>/</span> <b id="topTitle">NEW EXPLORATION</b></div><div class="top-actions"><button class="icon-btn" id="exportBtn" title="Export conversation"><i class="bi bi-download"></i></button><button class="icon-btn" id="themeTopBtn" title="Toggle theme"><i class="bi bi-moon-stars"></i></button></div></header>
+      <section id="welcome" class="welcome">
+        <div class="welcome-inner"><div class="welcome-icon"><i class="bi bi-globe-americas"></i></div><div class="eyebrow">THE HUMAN STORY, UNFOLDED</div><h1>Explore the <em>Story</em><br>of Humanity.</h1><p>Ask anything about world history, civilizations, empires, and the moments that changed everything.</p>
+          <div class="suggestion-grid">
+            <button class="suggestion" data-prompt="Why did the Roman Empire collapse?"><i class="bi bi-columns-gap"></i><span><b>Empires & civilizations</b><small>Why did the Roman Empire collapse?</small></span><i class="bi bi-arrow-up-right"></i></button>
+            <button class="suggestion" data-prompt="Who built the Egyptian pyramids, and how?"><i class="bi bi-triangle"></i><span><b>Ancient mysteries</b><small>Who built the Egyptian pyramids?</small></span><i class="bi bi-arrow-up-right"></i></button>
+            <button class="suggestion" data-prompt="What caused World War II?"><i class="bi bi-globe"></i><span><b>Wars & turning points</b><small>What caused World War II?</small></span><i class="bi bi-arrow-up-right"></i></button>
+            <button class="suggestion" data-prompt="How did the Indus Valley Civilization develop?"><i class="bi bi-bricks"></i><span><b>History of India</b><small>How did the Indus Valley develop?</small></span><i class="bi bi-arrow-up-right"></i></button>
+          </div>
+          <div class="quick-tools"><button data-tool="timeline"><i class="bi bi-clock-history"></i> Timeline</button><button data-tool="compare"><i class="bi bi-arrow-left-right"></i> Compare history</button><button data-tool="quiz"><i class="bi bi-patch-question"></i> History quiz</button></div>
+        </div>
+      </section>
+      <section id="chatArea" class="chat-area hidden"><div id="messages" class="messages"></div></section>
+      <div class="composer-area"><div class="composer-shell"><textarea id="messageInput" rows="1" placeholder="Ask a question about history..."></textarea><div class="composer-bottom"><div class="composer-tools"><select id="answerMode" aria-label="Answer style"><option value="normal">Balanced answer</option><option value="short">Short answer</option><option value="detailed">Detailed answer</option><option value="learning">Learning mode</option></select><span class="hint">History, backed by context</span></div><button id="sendBtn" class="send-btn" title="Send message"><i class="bi bi-arrow-up"></i></button></div></div><div class="disclaimer">World History AI can make mistakes. Verify important historical details with reliable sources.</div></div>
+    </main>
+  </div>
+
+  <div id="modal" class="modal-backdrop hidden"><div class="modal-card"><div class="modal-head"><h3 id="modalTitle">History tool</h3><button class="icon-btn" id="modalClose"><i class="bi bi-x-lg"></i></button></div><div id="modalBody"></div></div></div>
+  <div id="toast" class="toast"></div>
+  <script src="/js/app.js"></script>
+</body></html>

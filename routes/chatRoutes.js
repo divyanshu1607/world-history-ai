@@ -1,0 +1,13 @@
+const router = require("express").Router();
+const protect = require("../middleware/authMiddleware");
+const c = require("../controllers/chatController");
+const { aiLimiter } = require("../middleware/rateLimitMiddleware");
+const ai = require("../controllers/aiController");
+router.use(protect);
+router.get("/conversations", c.list);
+router.post("/conversations", c.create);
+router.get("/conversations/:id", c.get);
+router.put("/conversations/:id", c.rename);
+router.delete("/conversations/:id", c.remove);
+router.post("/send", aiLimiter, ai.send);
+module.exports = router;
