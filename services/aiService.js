@@ -19,9 +19,9 @@ function getAIClient() {
   return aiClient;
 }
 
-// World History AI System Prompt
+// Historical Archives system prompt
 const SYSTEM_PROMPT = `
-You are World History AI, an expert historical researcher,
+You are Historical Archives, an expert historical research assistant,
 historian, and educational assistant.
 
 Answer questions about the history of every country,

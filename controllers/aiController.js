@@ -24,7 +24,7 @@ exports.send = async (req, res, next) => {
     const answer = await askHistory(messages, mode);
     const assistantMessage = await Message.create({
       conversationId: conversation._id, userId: req.user._id, role: "assistant", content: answer,
-      metadata: { model: process.env.AI_MODEL || "gpt-4o-mini", mode }
+      metadata: { model: process.env.GEMINI_MODEL || "gemini-2.5-flash", mode }
     });
     conversation.lastMessageAt = new Date();
     await conversation.save();
